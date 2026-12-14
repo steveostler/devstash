@@ -4,6 +4,16 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+    --color-type-snippets: #3b82f6;
+    --color-type-prompts: #8b5cf6;
+    --color-type-commands: #f97316;
+    --color-type-notes: #fde047;
+    --color-type-links: #10b981;
+    --color-type-files: #6b7280;
+    --color-type-images: #ec4899;
+}
+
 @theme inline {
     --font-heading: var(--font-geist-sans);
     --font-sans: var(--font-geist-sans);
