@@ -1,20 +1,25 @@
 # Current Feature
 
-## Dashboard UI Phase 2
+## Dashboard UI Phase 3
 
-Phase 2 of 3 for the dashboard UI layout: build the sidebar, replacing the Phase 1 placeholder. Use `context/screenshots/dashboard-ui-main.png` as the visual reference and import data directly from `src/lib/mock-data.ts` until the database is in place.
+Phase 3 of 3 for the dashboard UI layout: build the main area to the right of the sidebar, replacing the Phase 1 placeholder. Use `context/screenshots/dashboard-ui-main.png` as the visual reference and import data directly from `src/lib/mock-data.ts` until the database is in place.
 
 ## Status
 
-Completed
+In Progress
 
 # Goals
 
-<!-- Goals and requirements -->
+- Main area to the right of the sidebar
+- 4 stats cards at the top: number of items, collections, favorite items and favorite collections (not in the screenshot)
+- Recent collections
+- Pinned items
+- 10 recent items
 
 ## Notes
 
-<!-- Any extra notes -->
+- Spec: `context/features/dashboard-phase-3-spec.md`
+- References: `context/screenshots/dashboard-ui-main.png`, `context/project-overview.md`, `src/lib/mock-data.ts`, `context/features/dashboard-phase-1-spec.md`, `context/features/dashboard-phase-2-spec.md`
 
 ## History
 

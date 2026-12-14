@@ -5,17 +5,61 @@ interface ItemTypeStyle {
   icon: LucideIcon;
   textClass: string;
   bgClass: string;
+  cardClass: string; // tinted background and border for collection cards
+  accentBorderClass: string; // left border for item cards
 }
 
 // Full class names are listed statically so Tailwind can detect them.
 export const ITEM_TYPE_STYLES: Record<string, ItemTypeStyle> = {
-  snippets: { icon: Code, textClass: "text-type-snippets", bgClass: "bg-type-snippets" },
-  prompts: { icon: Sparkles, textClass: "text-type-prompts", bgClass: "bg-type-prompts" },
-  commands: { icon: Terminal, textClass: "text-type-commands", bgClass: "bg-type-commands" },
-  notes: { icon: StickyNote, textClass: "text-type-notes", bgClass: "bg-type-notes" },
-  links: { icon: LinkIcon, textClass: "text-type-links", bgClass: "bg-type-links" },
-  files: { icon: File, textClass: "text-type-files", bgClass: "bg-type-files" },
-  images: { icon: ImageIcon, textClass: "text-type-images", bgClass: "bg-type-images" },
+  snippets: {
+    icon: Code,
+    textClass: "text-type-snippets",
+    bgClass: "bg-type-snippets",
+    cardClass: "border-type-snippets/25 bg-type-snippets/5 hover:border-type-snippets/50",
+    accentBorderClass: "border-l-type-snippets",
+  },
+  prompts: {
+    icon: Sparkles,
+    textClass: "text-type-prompts",
+    bgClass: "bg-type-prompts",
+    cardClass: "border-type-prompts/25 bg-type-prompts/5 hover:border-type-prompts/50",
+    accentBorderClass: "border-l-type-prompts",
+  },
+  commands: {
+    icon: Terminal,
+    textClass: "text-type-commands",
+    bgClass: "bg-type-commands",
+    cardClass: "border-type-commands/25 bg-type-commands/5 hover:border-type-commands/50",
+    accentBorderClass: "border-l-type-commands",
+  },
+  notes: {
+    icon: StickyNote,
+    textClass: "text-type-notes",
+    bgClass: "bg-type-notes",
+    cardClass: "border-type-notes/25 bg-type-notes/5 hover:border-type-notes/50",
+    accentBorderClass: "border-l-type-notes",
+  },
+  links: {
+    icon: LinkIcon,
+    textClass: "text-type-links",
+    bgClass: "bg-type-links",
+    cardClass: "border-type-links/25 bg-type-links/5 hover:border-type-links/50",
+    accentBorderClass: "border-l-type-links",
+  },
+  files: {
+    icon: File,
+    textClass: "text-type-files",
+    bgClass: "bg-type-files",
+    cardClass: "border-type-files/25 bg-type-files/5 hover:border-type-files/50",
+    accentBorderClass: "border-l-type-files",
+  },
+  images: {
+    icon: ImageIcon,
+    textClass: "text-type-images",
+    bgClass: "bg-type-images",
+    cardClass: "border-type-images/25 bg-type-images/5 hover:border-type-images/50",
+    accentBorderClass: "border-l-type-images",
+  },
 };
 
 export const DEFAULT_ITEM_TYPE_STYLE: ItemTypeStyle = ITEM_TYPE_STYLES.files;
