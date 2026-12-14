@@ -20,6 +20,7 @@
 12. [Suggested Roadmap](#-suggested-roadmap)
 13. [Open Questions & Review Notes](#-open-questions--review-notes)
 14. [Reference Links](#-reference-links)
+15. [Screenshots](#-screenshots)
 
 ---
 
@@ -818,3 +819,12 @@ Changes made while cleaning up the original notes, and things still to decide:
 | shadcn/ui              | https://ui.shadcn.com                                                                        |
 | Lucide icons           | https://lucide.dev/icons                                                                     |
 | Mermaid (diagrams)     | https://mermaid.js.org                                                                       |
+
+---
+
+## 🖼️ Screenshots
+
+Refer to the screenshots below as a base for the dashboard UI. It does not have to be exact. Use it as a reference:
+
+- @context/screenshots/dashboard-ui-drawer.png
+- @context/screenshots/dashboard-ui-main.png
