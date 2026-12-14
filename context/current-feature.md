@@ -6,20 +6,15 @@ Phase 3 of 3 for the dashboard UI layout: build the main area to the right of th
 
 ## Status
 
-In Progress
+Completed
 
 # Goals
 
-- Main area to the right of the sidebar
-- 4 stats cards at the top: number of items, collections, favorite items and favorite collections (not in the screenshot)
-- Recent collections
-- Pinned items
-- 10 recent items
+<!-- Goals and requirements -->
 
 ## Notes
 
-- Spec: `context/features/dashboard-phase-3-spec.md`
-- References: `context/screenshots/dashboard-ui-main.png`, `context/project-overview.md`, `src/lib/mock-data.ts`, `context/features/dashboard-phase-1-spec.md`, `context/features/dashboard-phase-2-spec.md`
+<!-- Any extra notes -->
 
 ## History
 
@@ -29,3 +24,4 @@ In Progress
 - **2026-12-14: Mock data.** Added `src/lib/mock-data.ts` with the current user, item types, collections and items for the dashboard UI until the database is in place.
 - **2026-12-14: Dashboard UI Phase 1.** Initialised shadcn/ui (base-nova style, `button` and `input` components). Added the `/dashboard` route with a layout of a placeholder sidebar, a top bar (search with ⌘K hint and a "New item" button, display only) and a placeholder main area. Dark mode is on by default, the theme fonts use Geist, and the site title is now DevStash.
 - **2026-12-14: Dashboard UI Phase 2.** Replaced the placeholder with a shadcn/ui sidebar (`AppSidebar`). It lists the item types (coloured icon, item count, PRO badge on Pro types for free users) linking to `/items/[type]`, favourite collections, the 4 most recently updated non-favourite collections with a "View all collections" link, and a user area with avatar, name, email and a settings link. Collection dots use the colour of the type they hold most of. A toggle in the top bar opens and closes the sidebar on desktop; on mobile it is always a slide-out drawer that closes on navigation. Type colours are Tailwind theme tokens in `globals.css`, mapped to icons and classes in `src/lib/item-type-styles.ts`. The generated `use-mobile` hook was rewritten with `useSyncExternalStore` to pass lint.
+- **2026-12-14: Dashboard UI Phase 3.** Replaced the main area placeholder with the dashboard content: a welcome header, 4 stats cards (items, collections, favourite items, favourite collections), the 6 most recently updated collections, pinned items and the 10 most recently used items. Collection cards (`CollectionCard`) are tinted by their dominant item type and show a favourite star, description, a type breakdown bar, per-type counts and the last updated time. Item cards (`ItemCard`) have a coloured left border, type icon, tags, type name and last used time. Relative times render in a client `RelativeTime` component (absolute date on the server) so the page stays statically prerendered with `cacheComponents`. Added card and border classes per type to `src/lib/item-type-styles.ts`.
