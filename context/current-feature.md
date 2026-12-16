@@ -1,20 +1,29 @@
 # Current Feature
 
-## Dashboard UI Phase 3
+## Neon PostgreSQL + Prisma Setup
 
-Phase 3 of 3 for the dashboard UI layout: build the main area to the right of the sidebar, replacing the Phase 1 placeholder. Use `context/screenshots/dashboard-ui-main.png` as the visual reference and import data directly from `src/lib/mock-data.ts` until the database is in place.
+Set up Prisma 7 ORM with a Neon serverless PostgreSQL database. See `context/features/database-spec.md` for the full spec.
 
 ## Status
 
-Completed
+In Progress
 
 # Goals
 
-<!-- Goals and requirements -->
+- Install and configure Prisma 7 with Neon PostgreSQL (serverless) using `@prisma/adapter-neon`
+- Create the initial schema from the data models in `context/project-overview.md` (this will evolve)
+- Include the NextAuth models (Account, Session, VerificationToken)
+- Add appropriate indexes and cascade deletes
+- Add `prisma.config.ts` and the Prisma client singleton in `src/lib/prisma.ts`
+- Create and run the initial migration against the development branch
 
 ## Notes
 
-<!-- Any extra notes -->
+- Use Prisma 7, which has breaking changes. Read the full upgrade guide first: https://www.prisma.io/docs/orm/more/upgrade-guides/upgrading-versions/upgrading-to-prisma-7
+- Setup guide: https://www.prisma.io/docs/getting-started/prisma-orm/quickstart/prisma-postgres
+- `DATABASE_URL` points to the Neon development branch; a separate production branch will be used later.
+- ALWAYS create migrations (`prisma migrate dev`). Never use `prisma db push` unless explicitly told to.
+- Follow the database standards in `context/coding-standards.md`.
 
 ## History
 
