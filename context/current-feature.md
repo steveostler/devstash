@@ -1,29 +1,32 @@
 # Current Feature
 
-## Neon PostgreSQL + Prisma Setup
+## Seed Data
 
-Set up Prisma 7 ORM with a Neon serverless PostgreSQL database. See `context/features/database-spec.md` for the full spec.
+Create a seed script (`prisma/seed.ts`) that populates the database with the system item types plus a demo user, collections and items for development and demos. See `context/features/seed-spec.md` for the full spec.
 
 ## Status
 
-Completed
+In Progress
 
 # Goals
 
-- Install and configure Prisma 7 with Neon PostgreSQL (serverless) using `@prisma/adapter-neon`
-- Create the initial schema from the data models in `context/project-overview.md` (this will evolve)
-- Include the NextAuth models (Account, Session, VerificationToken)
-- Add appropriate indexes and cascade deletes
-- Add `prisma.config.ts` and the Prisma client singleton in `src/lib/prisma.ts`
-- Create and run the initial migration against the development branch
+- Seed the 7 system item types (snippet, prompt, command, note, file, image, link) with their Lucide icon names and colours, all with `isSystem: true`
+- Seed a demo user: `demo@devstash.io`, "Demo User", password `12345678` hashed with bcryptjs (12 rounds), `isPro: false`, `emailVerified` set to the current date
+- Seed 5 collections for the demo user, with their descriptions and items:
+  - **React Patterns:** 3 TypeScript snippets (custom hooks, component patterns, utility functions)
+  - **AI Workflows:** 3 prompts (code review, documentation generation, refactoring assistance)
+  - **DevOps:** 1 snippet (Docker / CI/CD config), 1 command (deployment script), 2 links (real documentation URLs)
+  - **Terminal Commands:** 4 commands (git, Docker, process management, package manager utilities)
+  - **Design Resources:** 4 links (real URLs: CSS/Tailwind references, component libraries, design systems, icon libraries)
+- Configure the seed command in `prisma.config.ts` (`migrations.seed`) and run it with `npx prisma db seed`
 
 ## Notes
 
-- Use Prisma 7, which has breaking changes. Read the full upgrade guide first: https://www.prisma.io/docs/orm/more/upgrade-guides/upgrading-versions/upgrading-to-prisma-7
-- Setup guide: https://www.prisma.io/docs/getting-started/prisma-orm/quickstart/prisma-postgres
-- `DATABASE_URL` points to the Neon development branch; a separate production branch will be used later.
-- ALWAYS create migrations (`prisma migrate dev`). Never use `prisma db push` unless explicitly told to.
-- Follow the database standards in `context/coding-standards.md`.
+- Install `bcryptjs` for password hashing.
+- Prisma 7 no longer runs the seed automatically after `migrate dev` or `migrate reset`; run `npx prisma db seed` explicitly.
+- Take each type's slug (`snippets`, `prompts`, ...), `contentType` and `requiresPro` (file and image) from `SYSTEM_ITEM_TYPES` in `context/project-overview.md`.
+- The seed must be safe to run more than once. The database's user-and-slug uniqueness rule does not apply to system types (their `userId` is null), so look up existing system types by slug rather than relying on that rule.
+- Seed data only: no schema changes or migrations.
 
 ## History
 
