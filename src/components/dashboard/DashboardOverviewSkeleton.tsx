@@ -2,6 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const STAT_CARD_COUNT = 4;
 const COLLECTION_CARD_COUNT = 6;
+const ITEM_ROW_COUNT = 4;
 
 export function DashboardOverviewSkeleton() {
   return (
@@ -20,6 +21,14 @@ export function DashboardOverviewSkeleton() {
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: COLLECTION_CARD_COUNT }, (_, i) => (
             <Skeleton key={i} className="h-44 rounded-xl" />
+          ))}
+        </div>
+      </div>
+      <div>
+        <Skeleton className="mb-4 h-6 w-32" />
+        <div className="space-y-2">
+          {Array.from({ length: ITEM_ROW_COUNT }, (_, i) => (
+            <Skeleton key={i} className="h-18 rounded-lg" />
           ))}
         </div>
       </div>

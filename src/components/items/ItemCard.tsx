@@ -1,16 +1,11 @@
 import { Pin, Star } from "lucide-react";
 import { RelativeTime } from "@/components/shared/RelativeTime";
-import type { MockItem, MockItemType } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 import { getItemTypeStyle } from "@/lib/item-type-styles";
+import type { ItemSummary } from "@/types/items";
 
-interface ItemCardProps {
-  item: MockItem;
-  itemType: MockItemType | undefined;
-}
-
-export function ItemCard({ item, itemType }: ItemCardProps) {
-  const style = getItemTypeStyle(itemType?.slug ?? "");
+export function ItemCard({ item }: { item: ItemSummary }) {
+  const style = getItemTypeStyle(item.itemType.slug);
   const Icon = style.icon;
 
   return (
@@ -41,7 +36,7 @@ export function ItemCard({ item, itemType }: ItemCardProps) {
         )}
       </div>
       <div className="flex shrink-0 flex-col items-end gap-1 text-xs text-muted-foreground">
-        {itemType && <span className="lowercase">{itemType.name}</span>}
+        <span className="lowercase">{item.itemType.name}</span>
         {item.lastUsedAt && <RelativeTime date={item.lastUsedAt} />}
       </div>
     </article>

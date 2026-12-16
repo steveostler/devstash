@@ -41,6 +41,7 @@ async function seedCollections(userId: string, typeIds: Map<SystemItemTypeSlug, 
   // Start from a clean slate so the seed can be re-run without duplicates
   await prisma.item.deleteMany({ where: { userId } });
   await prisma.collection.deleteMany({ where: { userId } });
+  await prisma.tag.deleteMany({ where: { userId } });
 
   const contentTypes = new Map(SYSTEM_ITEM_TYPES.map((t) => [t.slug, t.contentType]));
 
@@ -51,13 +52,19 @@ async function seedCollections(userId: string, typeIds: Map<SystemItemTypeSlug, 
         description: collection.description,
         userId,
         items: {
-          create: collection.items.map(({ type, ...item }) => ({
+          create: collection.items.map(({ type, tags = [], ...item }) => ({
             item: {
               create: {
                 ...item,
                 contentType: contentTypes.get(type)!,
                 itemTypeId: typeIds.get(type)!,
                 userId,
+                tags: {
+                  connectOrCreate: tags.map((name) => ({
+                    where: { userId_name: { userId, name } },
+                    create: { name, userId },
+                  })),
+                },
               },
             },
           })),

@@ -1,25 +1,26 @@
 # Current Feature
 
-## Dashboard Collections
+## Dashboard Items
 
-Replace the mock collection data in the dashboard's main area with real data from the Neon database using Prisma. Keep the current design: the grid of 6 recent collection cards. See `context/features/dashboard-collections-spec.md` for the full spec.
+Replace the mock item data in the dashboard's main area (pinned and recent items) with real data from the Neon database using Prisma. Keep the current design. See `context/features/dashboard-items-spec.md` for the full spec.
 
 ## Status
 
-Completed
+In Progress
 
 # Goals
 
-- Create `src/lib/db/collections.ts` with the data fetching functions
-- Fetch collections directly in the dashboard server component instead of from `src/lib/mock-data.ts`
-- Derive each collection card's border colour from the item type it holds most of
-- Show small icons for every item type in the collection
-- Update the collection stats display with real data
+- Create `src/lib/db/items.ts` with the data fetching functions
+- Fetch pinned and recent items directly in the dashboard server component instead of from `src/lib/mock-data.ts`
+- Derive each item card's icon and border colour from its item type
+- Show the item's tags, type and everything else the card shows now
+- Hide the pinned items section when there are no pinned items
+- Update the stats display with real item data (items and favourite items), so no stats come from mock data
 - Keep the current design (reference: `context/screenshots/dashboard-ui-main.png`)
 
 ## Notes
 
-- Collections only: do not replace the items below the collections (pinned and recent items) yet. That comes later.
+- Scope is the dashboard main area only: the sidebar still uses mock data.
 
 ## History
 

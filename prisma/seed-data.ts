@@ -7,6 +7,8 @@ export interface SeedItem {
   content?: string;
   language?: string;
   url?: string;
+  tags?: string[];
+  isPinned?: boolean;
 }
 
 export interface SeedCollection {
@@ -29,6 +31,8 @@ export const SEED_COLLECTIONS: SeedCollection[] = [
       {
         type: "snippets",
         title: "useDebounce and useLocalStorage hooks",
+        tags: ["react", "hooks", "typescript"],
+        isPinned: true,
         description: "Debounce a changing value and persist state to localStorage",
         language: "typescript",
         content: `import { useEffect, useState } from "react";
@@ -61,6 +65,7 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
       {
         type: "snippets",
         title: "Context provider with compound components",
+        tags: ["react", "context", "patterns"],
         description: "A typed context provider and a compound Tabs component",
         language: "typescript",
         content: `import { createContext, useContext, useState, type ReactNode } from "react";
@@ -100,6 +105,7 @@ Tabs.Panel = function TabsPanel({ id, children }: { id: string; children: ReactN
       {
         type: "snippets",
         title: "Utility functions",
+        tags: ["typescript", "utilities"],
         description: "cn class merger, formatBytes and a typed groupBy",
         language: "typescript",
         content: `import { clsx, type ClassValue } from "clsx";
@@ -135,6 +141,8 @@ export function groupBy<T, K extends PropertyKey>(items: T[], getKey: (item: T) 
       {
         type: "prompts",
         title: "Code review",
+        tags: ["ai", "code-review"],
+        isPinned: true,
         description: "Thorough review focused on bugs, security and readability",
         content: `You are a senior software engineer reviewing a pull request.
 
@@ -154,6 +162,7 @@ Rank findings from most to least severe. Do not comment on formatting.
       {
         type: "prompts",
         title: "Documentation generation",
+        tags: ["ai", "docs"],
         description: "Generate clear docs for a function, module or API",
         content: `Write documentation for the code below for developers who will use it.
 
@@ -172,6 +181,7 @@ Use Markdown. Keep it concise and do not restate the implementation.
       {
         type: "prompts",
         title: "Refactoring assistance",
+        tags: ["ai", "refactoring"],
         description: "Refactor code for clarity without changing behaviour",
         content: `Refactor the code below to improve readability and maintainability.
 
@@ -196,6 +206,7 @@ Return the refactored code, then a short list of what you changed and why.
       {
         type: "snippets",
         title: "GitHub Actions CI for Next.js",
+        tags: ["ci", "github-actions", "nextjs"],
         description: "Install, lint, type-check and build on every push and PR",
         language: "yaml",
         content: `name: CI
@@ -222,6 +233,7 @@ jobs:
       {
         type: "commands",
         title: "Deploy with migrations",
+        tags: ["deploy", "prisma"],
         description: "Apply pending Prisma migrations, then build and start",
         language: "bash",
         content: `npm ci && npx prisma migrate deploy && npm run build && npm run start`,
@@ -229,12 +241,14 @@ jobs:
       {
         type: "links",
         title: "Docker Compose documentation",
+        tags: ["docker", "docs"],
         description: "Define and run multi-container applications",
         url: "https://docs.docker.com/compose/",
       },
       {
         type: "links",
         title: "GitHub Actions documentation",
+        tags: ["github-actions", "ci", "docs"],
         description: "Workflows, runners and CI/CD automation",
         url: "https://docs.github.com/en/actions",
       },
@@ -247,6 +261,7 @@ jobs:
       {
         type: "commands",
         title: "Undo last commit, keep changes",
+        tags: ["git"],
         description: "Move HEAD back one commit and leave the changes staged",
         language: "bash",
         content: `git reset --soft HEAD~1`,
@@ -254,6 +269,7 @@ jobs:
       {
         type: "commands",
         title: "Clean up Docker",
+        tags: ["docker", "cleanup"],
         description: "Remove stopped containers, unused networks, images and build cache",
         language: "bash",
         content: `docker system prune -a`,
@@ -261,6 +277,8 @@ jobs:
       {
         type: "commands",
         title: "Kill process on a port",
+        tags: ["process", "macos", "linux"],
+        isPinned: true,
         description: "Find and stop whatever is listening on port 3000",
         language: "bash",
         content: `lsof -ti :3000 | xargs kill -9`,
@@ -268,6 +286,7 @@ jobs:
       {
         type: "commands",
         title: "Check outdated packages",
+        tags: ["npm", "security"],
         description: "List outdated dependencies and audit for vulnerabilities",
         language: "bash",
         content: `npm outdated && npm audit`,
@@ -281,24 +300,28 @@ jobs:
       {
         type: "links",
         title: "Tailwind CSS documentation",
+        tags: ["css", "tailwind", "docs"],
         description: "Utility classes, theming and configuration reference",
         url: "https://tailwindcss.com/docs",
       },
       {
         type: "links",
         title: "shadcn/ui",
+        tags: ["components", "react", "tailwind"],
         description: "Accessible, customisable components built on Tailwind",
         url: "https://ui.shadcn.com",
       },
       {
         type: "links",
         title: "Material Design 3",
+        tags: ["design-system", "ui"],
         description: "Google's design system: guidelines, components and tokens",
         url: "https://m3.material.io",
       },
       {
         type: "links",
         title: "Lucide icons",
+        tags: ["icons", "ui"],
         description: "Open-source icon library used across DevStash",
         url: "https://lucide.dev/icons",
       },
