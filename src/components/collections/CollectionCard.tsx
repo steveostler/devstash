@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Star } from "lucide-react";
 import { RelativeTime } from "@/components/shared/RelativeTime";
-import type { MockCollection } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 import { getDominantTypeSlug, getItemTypeStyle } from "@/lib/item-type-styles";
+import type { CollectionSummary } from "@/types/collections";
 
-function sortedTypeCounts(collection: MockCollection): [string, number][] {
+function sortedTypeCounts(collection: CollectionSummary): [string, number][] {
   return Object.entries(collection.typeCounts).sort((a, b) => b[1] - a[1]);
 }
 
@@ -48,7 +48,7 @@ function TypeCounts({ counts }: { counts: [string, number][] }) {
   );
 }
 
-export function CollectionCard({ collection }: { collection: MockCollection }) {
+export function CollectionCard({ collection }: { collection: CollectionSummary }) {
   const dominantSlug = getDominantTypeSlug(collection);
   const counts = sortedTypeCounts(collection);
 

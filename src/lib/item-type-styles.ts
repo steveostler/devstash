@@ -1,5 +1,4 @@
 import { Code, File, ImageIcon, LinkIcon, Sparkles, StickyNote, Terminal, type LucideIcon } from "lucide-react";
-import type { MockCollection } from "@/lib/mock-data";
 
 interface ItemTypeStyle {
   icon: LucideIcon;
@@ -69,7 +68,7 @@ export function getItemTypeStyle(slug: string): ItemTypeStyle {
 }
 
 // The item type a collection holds most of, which sets its colour.
-export function getDominantTypeSlug(collection: MockCollection): string | null {
+export function getDominantTypeSlug(collection: { typeCounts: Record<string, number> }): string | null {
   const entries = Object.entries(collection.typeCounts);
   if (entries.length === 0) return null;
   return entries.reduce((top, entry) => (entry[1] > top[1] ? entry : top))[0];

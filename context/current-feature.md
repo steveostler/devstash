@@ -1,32 +1,25 @@
 # Current Feature
 
-## Seed Data
+## Dashboard Collections
 
-Create a seed script (`prisma/seed.ts`) that populates the database with the system item types plus a demo user, collections and items for development and demos. See `context/features/seed-spec.md` for the full spec.
+Replace the mock collection data in the dashboard's main area with real data from the Neon database using Prisma. Keep the current design: the grid of 6 recent collection cards. See `context/features/dashboard-collections-spec.md` for the full spec.
 
 ## Status
 
-Completed
+In Progress
 
 # Goals
 
-- Seed the 7 system item types (snippet, prompt, command, note, file, image, link) with their Lucide icon names and colours, all with `isSystem: true`
-- Seed a demo user: `demo@devstash.io`, "Demo User", password `12345678` hashed with bcryptjs (12 rounds), `isPro: false`, `emailVerified` set to the current date
-- Seed 5 collections for the demo user, with their descriptions and items:
-  - **React Patterns:** 3 TypeScript snippets (custom hooks, component patterns, utility functions)
-  - **AI Workflows:** 3 prompts (code review, documentation generation, refactoring assistance)
-  - **DevOps:** 1 snippet (Docker / CI/CD config), 1 command (deployment script), 2 links (real documentation URLs)
-  - **Terminal Commands:** 4 commands (git, Docker, process management, package manager utilities)
-  - **Design Resources:** 4 links (real URLs: CSS/Tailwind references, component libraries, design systems, icon libraries)
-- Configure the seed command in `prisma.config.ts` (`migrations.seed`) and run it with `npx prisma db seed`
+- Create `src/lib/db/collections.ts` with the data fetching functions
+- Fetch collections directly in the dashboard server component instead of from `src/lib/mock-data.ts`
+- Derive each collection card's border colour from the item type it holds most of
+- Show small icons for every item type in the collection
+- Update the collection stats display with real data
+- Keep the current design (reference: `context/screenshots/dashboard-ui-main.png`)
 
 ## Notes
 
-- Install `bcryptjs` for password hashing.
-- Prisma 7 no longer runs the seed automatically after `migrate dev` or `migrate reset`; run `npx prisma db seed` explicitly.
-- Take each type's slug (`snippets`, `prompts`, ...), `contentType` and `requiresPro` (file and image) from `SYSTEM_ITEM_TYPES` in `context/project-overview.md`.
-- The seed must be safe to run more than once. The database's user-and-slug uniqueness rule does not apply to system types (their `userId` is null), so look up existing system types by slug rather than relying on that rule.
-- Seed data only: no schema changes or migrations.
+- Collections only: do not replace the items below the collections (pinned and recent items) yet. That comes later.
 
 ## History
 
