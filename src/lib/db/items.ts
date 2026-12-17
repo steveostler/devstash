@@ -1,6 +1,9 @@
 import type { Prisma } from "@/generated/prisma/client";
+import { SYSTEM_ITEM_TYPES } from "@/lib/item-types";
 import { prisma } from "@/lib/prisma";
-import type { ItemStats, ItemSummary } from "@/types/items";
+import type { ItemStats, ItemSummary, ItemTypeSummary } from "@/types/items";
+
+const SYSTEM_TYPE_ORDER: string[] = SYSTEM_ITEM_TYPES.map((type) => type.slug);
 
 const ITEM_SUMMARY_SELECT = {
   id: true,
@@ -49,4 +52,22 @@ export async function getItemStats(userId: string): Promise<ItemStats> {
     prisma.item.count({ where: { userId, isFavorite: true } }),
   ]);
   return { total, favorites };
+}
+
+// System item types in their defined order, each with the number of the user's items of that type.
+export async function getSystemItemTypes(userId: string): Promise<ItemTypeSummary[]> {
+  const types = await prisma.itemType.findMany({
+    where: { isSystem: true },
+    select: {
+      id: true,
+      name: true,
+      slug: true,
+      requiresPro: true,
+      _count: { select: { items: { where: { userId } } } },
+    },
+  });
+
+  return types
+    .map(({ _count, ...type }) => ({ ...type, itemCount: _count.items }))
+    .sort((a, b) => SYSTEM_TYPE_ORDER.indexOf(a.slug) - SYSTEM_TYPE_ORDER.indexOf(b.slug));
 }

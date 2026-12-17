@@ -2,35 +2,11 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Archive, Settings, Star } from "lucide-react";
+import { Archive, Settings } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuBadge,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  useSidebar,
-} from "@/components/ui/sidebar";
-import { collections, currentUser, itemTypes, type MockCollection } from "@/lib/mock-data";
-import { cn } from "@/lib/utils";
-import { getDominantTypeSlug, getItemTypeStyle } from "@/lib/item-type-styles";
-
-const RECENT_COLLECTIONS_LIMIT = 4;
-
-const favoriteCollections = collections.filter((collection) => collection.isFavorite);
-
-const recentCollections = collections
-  .filter((collection) => !collection.isFavorite)
-  .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-  .slice(0, RECENT_COLLECTIONS_LIMIT);
+import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader } from "@/components/ui/sidebar";
+import { useCloseSidebarOnNavigate } from "@/hooks/use-close-sidebar-on-navigate";
+import { currentUser } from "@/lib/mock-data";
 
 function getInitials(name: string): string {
   return name
@@ -41,96 +17,8 @@ function getInitials(name: string): string {
     .toUpperCase();
 }
 
-function useCloseOnMobileNavigate() {
-  const { isMobile, setOpenMobile } = useSidebar();
-  return () => {
-    if (isMobile) setOpenMobile(false);
-  };
-}
-
-function TypesGroup() {
-  const pathname = usePathname();
-  const onNavigate = useCloseOnMobileNavigate();
-
-  return (
-    <SidebarGroup>
-      <SidebarGroupLabel>Types</SidebarGroupLabel>
-      <SidebarGroupContent>
-        <SidebarMenu>
-          {itemTypes.map((type) => {
-            const href = `/items/${type.slug}`;
-            const { icon: Icon, textClass } = getItemTypeStyle(type.slug);
-            return (
-              <SidebarMenuItem key={type.id}>
-                <SidebarMenuButton
-                  isActive={pathname === href}
-                  render={<Link href={href} onClick={onNavigate} />}
-                >
-                  <Icon className={textClass} />
-                  <span>{type.name}s</span>
-                </SidebarMenuButton>
-                <SidebarMenuBadge className="text-muted-foreground">
-                  {type.requiresPro && !currentUser.isPro ? (
-                    <span className="rounded border px-1 text-[10px] tracking-wide">PRO</span>
-                  ) : (
-                    type.itemCount
-                  )}
-                </SidebarMenuBadge>
-              </SidebarMenuItem>
-            );
-          })}
-        </SidebarMenu>
-      </SidebarGroupContent>
-    </SidebarGroup>
-  );
-}
-
-interface CollectionsGroupProps {
-  label: string;
-  collections: MockCollection[];
-  showFavoriteStar?: boolean;
-  children?: ReactNode;
-}
-
-function CollectionsGroup({ label, collections, showFavoriteStar = false, children }: CollectionsGroupProps) {
-  const pathname = usePathname();
-  const onNavigate = useCloseOnMobileNavigate();
-
-  return (
-    <SidebarGroup>
-      <SidebarGroupLabel>{label}</SidebarGroupLabel>
-      <SidebarGroupContent>
-        <SidebarMenu>
-          {collections.map((collection) => {
-            const href = `/collections/${collection.id}`;
-            const dominantSlug = getDominantTypeSlug(collection);
-            const dotClass = dominantSlug ? getItemTypeStyle(dominantSlug).bgClass : "bg-muted-foreground";
-            return (
-              <SidebarMenuItem key={collection.id}>
-                <SidebarMenuButton
-                  isActive={pathname === href}
-                  render={<Link href={href} onClick={onNavigate} />}
-                >
-                  <span className={cn("size-2 shrink-0 rounded-full", dotClass)} />
-                  <span>{collection.name}</span>
-                </SidebarMenuButton>
-                {showFavoriteStar && (
-                  <SidebarMenuBadge>
-                    <Star className="size-3.5 fill-muted-foreground text-muted-foreground" />
-                  </SidebarMenuBadge>
-                )}
-              </SidebarMenuItem>
-            );
-          })}
-          {children}
-        </SidebarMenu>
-      </SidebarGroupContent>
-    </SidebarGroup>
-  );
-}
-
 function UserArea() {
-  const onNavigate = useCloseOnMobileNavigate();
+  const onNavigate = useCloseSidebarOnNavigate();
 
   return (
     <div className="flex items-center gap-3 border-t border-sidebar-border px-2 pt-3">
@@ -154,8 +42,12 @@ function UserArea() {
   );
 }
 
-export function AppSidebar() {
-  const onNavigate = useCloseOnMobileNavigate();
+interface AppSidebarProps {
+  children: ReactNode; // the navigation groups
+}
+
+export function AppSidebar({ children }: AppSidebarProps) {
+  const onNavigate = useCloseSidebarOnNavigate();
 
   return (
     <Sidebar collapsible="offcanvas">
@@ -167,21 +59,7 @@ export function AppSidebar() {
           <span className="font-semibold">DevStash</span>
         </Link>
       </SidebarHeader>
-      <SidebarContent>
-        <TypesGroup />
-        <CollectionsGroup label="Favorite collections" collections={favoriteCollections} showFavoriteStar />
-        <CollectionsGroup label="Recent collections" collections={recentCollections}>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              size="sm"
-              className="text-muted-foreground"
-              render={<Link href="/collections" onClick={onNavigate} />}
-            >
-              <span>View all collections</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </CollectionsGroup>
-      </SidebarContent>
+      <SidebarContent>{children}</SidebarContent>
       <SidebarFooter>
         <UserArea />
       </SidebarFooter>

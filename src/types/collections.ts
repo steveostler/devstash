@@ -11,3 +11,8 @@ export interface CollectionStats {
   total: number;
   favorites: number;
 }
+
+export interface SidebarCollections {
+  favorites: CollectionSummary[];
+  recent: CollectionSummary[]; // most recently updated non-favourite collections
+}

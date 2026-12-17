@@ -16,3 +16,11 @@ export interface ItemStats {
   total: number;
   favorites: number;
 }
+
+export interface ItemTypeSummary {
+  id: string;
+  name: string;
+  slug: string;
+  requiresPro: boolean;
+  itemCount: number; // the user's items of this type
+}

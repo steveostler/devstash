@@ -1,26 +1,25 @@
 # Current Feature
 
-## Dashboard Items
+## Stats & Sidebar
 
-Replace the mock item data in the dashboard's main area (pinned and recent items) with real data from the Neon database using Prisma. Keep the current design. See `context/features/dashboard-items-spec.md` for the full spec.
+Show the dashboard stats from the database instead of `src/lib/mock-data.ts`, and load the sidebar's system item types and collections from the database. Keep the current design. See `context/features/stats-sidebar-spec.md` for the full spec.
 
 ## Status
 
-Completed
+In Progress
 
 # Goals
 
-- Create `src/lib/db/items.ts` with the data fetching functions
-- Fetch pinned and recent items directly in the dashboard server component instead of from `src/lib/mock-data.ts`
-- Derive each item card's icon and border colour from its item type
-- Show the item's tags, type and everything else the card shows now
-- Hide the pinned items section when there are no pinned items
-- Update the stats display with real item data (items and favourite items), so no stats come from mock data
-- Keep the current design (reference: `context/screenshots/dashboard-ui-main.png`)
+- Display stats from database data, keeping the current design/layout
+- Display the system item types in the sidebar with their icons, linking to `/items/[typename]`
+- Show the user's real collections in the sidebar, with a "View all collections" link under the list that goes to `/collections`
+- Keep the star icons for favourite collections; recent collections show a coloured circle based on the most-used item type in that collection
+- Add the database functions to `src/lib/db/items.ts`, using `src/lib/db/collections.ts` for reference
 
 ## Notes
 
-- Scope is the dashboard main area only: the sidebar still uses mock data.
+- `src/lib/db/items.ts` already exists (from Dashboard Items), so the new functions go alongside the existing ones.
+- References: `src/lib/db/collections.ts`.
 
 ## History
 
